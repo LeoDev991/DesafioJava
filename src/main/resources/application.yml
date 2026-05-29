@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: smart-budget-assistant
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/smart_budget}
+    username: ${DB_USERNAME:smart_budget}
+    password: ${DB_PASSWORD:smart_budget}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 25MB
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL:gpt-4o-mini}
+          temperature: 0.2
+      audio:
+        transcription:
+          options:
+            model: ${OPENAI_TRANSCRIPTION_MODEL:gpt-4o-mini-transcribe}
+            response-format: text
+            language: pt
+        speech:
+          options:
+            model: ${OPENAI_TTS_MODEL:gpt-4o-mini-tts}
+            voice: ${OPENAI_TTS_VOICE:alloy}
+            response-format: mp3
+
+server:
+  port: ${SERVER_PORT:8080}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  level:
+    com.smartbudget: INFO
+    org.springframework.ai: INFO
